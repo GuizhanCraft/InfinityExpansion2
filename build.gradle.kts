@@ -8,7 +8,7 @@ plugins {
     `maven-publish`
     kotlin("jvm") version "2.2.21"
     id("com.gradleup.shadow") version "9.3.0"
-    id("de.eldoria.plugin-yml.bukkit") version "0.8.0"
+    id("de.eldoria.plugin-yml.bukkit") version "0.9.0"
     id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
@@ -37,7 +37,7 @@ dependencies {
     compileOnly("com.github.schntgaispock:SlimeHUD:1.3.0")
     implementation("net.guizhanss:guizhanlib-all:2.5.0")
     implementation("net.guizhanss:guizhanlib-kt-all:0.2.0")
-    implementation("org.bstats:bstats-bukkit:3.1.0")
+    implementation("org.bstats:bstats-bukkit:3.2.1")
     implementation("com.jeff-media:MorePersistentDataTypes:2.4.0")
 }
 
