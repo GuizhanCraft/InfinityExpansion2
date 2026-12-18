@@ -184,7 +184,7 @@ class StorageUnit(
         // Preserve anything waiting in the output slot before the storage unit is dropped.
         val outputItem = menu.getItemInSlot(outputSlots[0])
         if (!outputItem.isAir()) {
-            if (cache.isEmpty()) {
+            if (cache.itemStack.isAir()) {
                 cache.itemStack = outputItem.edit { amount(1) }
             }
 
