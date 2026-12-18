@@ -11,6 +11,8 @@ import net.guizhanss.guizhanlib.kt.slimefun.items.builder.asMaterialType
 import net.guizhanss.guizhanlib.kt.slimefun.items.builder.buildRecipe
 import net.guizhanss.guizhanlib.kt.slimefun.items.toItem
 import net.guizhanss.infinityexpansion2.InfinityExpansion2
+import net.guizhanss.infinityexpansion2.core.IERegistry
+import net.guizhanss.infinityexpansion2.core.recipes.MachineRecipe
 import net.guizhanss.infinityexpansion2.api.mobsim.MobDataCardProps
 import net.guizhanss.infinityexpansion2.implementation.guide.IEItemGroups
 import net.guizhanss.infinityexpansion2.implementation.items.food.CosmicMeatballs
@@ -2359,7 +2361,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
         }
     }
 
-    val STORAGE_UNIT_1 by buildSlimefunItem<StorageUnit>(1024) {
+    val STORAGE_UNIT_1 by buildSlimefunItem<StorageUnit>(1024L) {
         material = Material.OAK_LOG.asMaterialType()
         itemGroup = IEItemGroups.STORAGE
         recipeType = IERecipeTypes.STORAGE_FORGE
@@ -2372,6 +2374,133 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
             'B' means Material.BARREL
         }
     }
+
+    val STORAGE_UNIT_2 by buildSlimefunItem<StorageUnit>(4_096L) {
+        material = Material.BIRCH_LOG.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"BBB"
+            +"BSB"
+            +"BBB"
+            'B' means SlimefunItems.BRONZE_INGOT
+            'S' means STORAGE_UNIT_1
+        }
+    }
+
+    val STORAGE_UNIT_3 by buildSlimefunItem<StorageUnit>(32_768L) {
+        material = Material.DARK_OAK_LOG.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"MCM"
+            +"MSM"
+            +"MCM"
+            'M' means MAGSTEEL
+            'C' means MACHINE_CIRCUIT
+            'S' means STORAGE_UNIT_2
+        }
+    }
+
+    val STORAGE_UNIT_4 by buildSlimefunItem<StorageUnit>(262_144L) {
+        material = Material.CHERRY_LOG.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"CMC"
+            +"CSC"
+            +"CMC"
+            'C' means SlimefunItems.CARBON_CHUNK
+            'M' means MACHINE_CIRCUIT
+            'S' means STORAGE_UNIT_3
+        }
+    }
+
+    val STORAGE_UNIT_5 by buildSlimefunItem<StorageUnit>(2_097_152L) {
+        material = Material.ACACIA_LOG.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"PMP"
+            +"PSP"
+            +"PMP"
+            'P' means MAGSTEEL_PLATE
+            'M' means MACHINE_CIRCUIT
+            'S' means STORAGE_UNIT_4
+        }
+    }
+
+    val STORAGE_UNIT_6 by buildSlimefunItem<StorageUnit>(16_777_216L) {
+        material = Material.matchMaterial("PALE_OAK_LOG")!!.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"CMC"
+            +"CSC"
+            +"CMC"
+            'C' means SlimefunItems.CARBONADO
+            'M' means MACHINE_PLATE
+            'S' means STORAGE_UNIT_5
+        }
+    }
+
+    val STORAGE_UNIT_7 by buildSlimefunItem<StorageUnit>(134_217_728L) {
+        material = Material.CRIMSON_HYPHAE.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"VAV"
+            +"NSN"
+            +"VOV"
+            'V' means VOID_INGOT
+            'A' means MACHINE_PLATE
+            'N' means MAGNONIUM
+            'S' means STORAGE_UNIT_6
+            'O' means MACHINE_CORE
+        }
+    }
+
+    val STORAGE_UNIT_8 by buildSlimefunItem<StorageUnit>(1_073_741_824L) {
+        material = Material.SCULK.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"VQV"
+            +"VSV"
+            +"VQV"
+            'V' means VOID_INGOT
+            'Q' means COMPRESSED_COBBLESTONE_5
+            'S' means STORAGE_UNIT_7
+        }
+    }
+
+    val STORAGE_UNIT_9 by buildSlimefunItem<StorageUnit>(8_589_934_592L) {
+        material = Material.WARPED_HYPHAE.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"IVI"
+            +"ISI"
+            +"IVI"
+            'I' means INFINITY_INGOT
+            'V' means VOID_INGOT
+            'S' means STORAGE_UNIT_8
+        }
+    }
+
+    val STORAGE_UNIT_10 by buildSlimefunItem<StorageUnit>(137_438_953_472L) {
+        material = Material.CRYING_OBSIDIAN.asMaterialType()
+        itemGroup = IEItemGroups.STORAGE
+        recipeType = IERecipeTypes.STORAGE_FORGE
+        recipe = buildRecipe {
+            +"III"
+            +"BSB"
+            +"III"
+            'I' means INFINITY_INGOT
+            'B' means VOID_BLOCK
+            'S' means STORAGE_UNIT_9
+        }
+    }
     //</editor-fold>
 
     //<editor-fold desc="Hidden" defaultstate="collapsed">
@@ -2379,6 +2508,113 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
         material = Material.REDSTONE_TORCH.asMaterialType()
         itemGroup = IEItemGroups.HIDDEN
         recipeType = RecipeType.NULL
+    }
+
+    init {
+        IERegistry.storageForgeRecipes.addAll(
+            listOf(
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"BBB"
+                        +"BSB"
+                        +"BBB"
+                        'B' means SlimefunItems.BRONZE_INGOT
+                        'S' means STORAGE_UNIT_1
+                    },
+                    STORAGE_UNIT_2.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"MCM"
+                        +"MSM"
+                        +"MCM"
+                        'M' means MAGSTEEL
+                        'C' means MACHINE_CIRCUIT
+                        'S' means STORAGE_UNIT_2
+                    },
+                    STORAGE_UNIT_3.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"CMC"
+                        +"CSC"
+                        +"CMC"
+                        'C' means SlimefunItems.CARBON_CHUNK
+                        'M' means MACHINE_CIRCUIT
+                        'S' means STORAGE_UNIT_3
+                    },
+                    STORAGE_UNIT_4.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"PMP"
+                        +"PSP"
+                        +"PMP"
+                        'P' means MAGSTEEL_PLATE
+                        'M' means MACHINE_CIRCUIT
+                        'S' means STORAGE_UNIT_4
+                    },
+                    STORAGE_UNIT_5.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"CMC"
+                        +"CSC"
+                        +"CMC"
+                        'C' means SlimefunItems.CARBONADO
+                        'M' means MACHINE_PLATE
+                        'S' means STORAGE_UNIT_5
+                    },
+                    STORAGE_UNIT_6.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"VAV"
+                        +"NSN"
+                        +"VOV"
+                        'V' means VOID_INGOT
+                        'A' means MACHINE_PLATE
+                        'N' means MAGNONIUM
+                        'S' means STORAGE_UNIT_6
+                        'O' means MACHINE_CORE
+                    },
+                    STORAGE_UNIT_7.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"VQV"
+                        +"VSV"
+                        +"VQV"
+                        'V' means VOID_INGOT
+                        'Q' means COMPRESSED_COBBLESTONE_5
+                        'S' means STORAGE_UNIT_7
+                    },
+                    STORAGE_UNIT_8.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"IVI"
+                        +"ISI"
+                        +"IVI"
+                        'I' means INFINITY_INGOT
+                        'V' means VOID_INGOT
+                        'S' means STORAGE_UNIT_8
+                    },
+                    STORAGE_UNIT_9.item
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
+                        +"III"
+                        +"BSB"
+                        +"III"
+                        'I' means INFINITY_INGOT
+                        'B' means VOID_BLOCK
+                        'S' means STORAGE_UNIT_9
+                    },
+                    STORAGE_UNIT_10.item
+                )
+            )
+        )
     }
 
     // register this to ensure the recipe output items are recognized as sf items
