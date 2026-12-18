@@ -2516,6 +2516,17 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
             listOf(
                 MachineRecipe.of(
                     buildRecipe {
+                        +"LML"
+                        +"LBL"
+                        +"LML"
+                        'L' means Material.OAK_LOG
+                        'M' means MAGSTEEL
+                        'B' means Material.BARREL
+                    },
+                    STORAGE_UNIT_1.toItem()
+                ),
+                MachineRecipe.of(
+                    buildRecipe {
                         +"BLB"
                         +"BSB"
                         +"BLB"
