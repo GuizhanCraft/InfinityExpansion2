@@ -11,8 +11,8 @@ import org.bukkit.inventory.meta.ItemMeta
 
 class StorageCache(
     stack: ItemStack?,
-    var amount: Int,
-    val limit: Int,
+    var amount: Long,
+    val limit: Long,
     var voidExcess: Boolean,
 ) {
 
@@ -35,7 +35,7 @@ class StorageCache(
             return _meta
         }
 
-    fun isEmpty() = amount == 0 || itemStack.isAir()
+    fun isEmpty() = amount == 0L || itemStack.isAir()
 
     /**
      * Check if the current [ItemStack] matches the storage unit
@@ -53,12 +53,12 @@ class StorageCache(
      * Returns leftover amount.
      */
     fun increaseAmount(amount: Int): Int {
-        val newAmount: Long = this.amount.toLong() + amount.toLong()
+        val newAmount = this.amount + amount.toLong()
         if (newAmount > limit) {
             this.amount = limit
             if (!voidExcess) return (newAmount - limit).toInt()
         } else {
-            this.amount = newAmount.toInt()
+            this.amount = newAmount
         }
         return 0
     }
