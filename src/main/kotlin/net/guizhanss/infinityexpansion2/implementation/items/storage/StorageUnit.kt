@@ -22,9 +22,9 @@ import net.guizhanss.guizhanlib.kt.slimefun.extensions.position
 import net.guizhanss.guizhanlib.kt.slimefun.items.builder.asMaterialType
 import net.guizhanss.guizhanlib.kt.slimefun.utils.getBlockMenu
 import net.guizhanss.guizhanlib.kt.slimefun.utils.getBoolean
-import net.guizhanss.guizhanlib.kt.slimefun.utils.getInt
+import net.guizhanss.guizhanlib.kt.slimefun.utils.getLong
 import net.guizhanss.guizhanlib.kt.slimefun.utils.setBoolean
-import net.guizhanss.guizhanlib.kt.slimefun.utils.setInt
+import net.guizhanss.guizhanlib.kt.slimefun.utils.setLong
 import net.guizhanss.guizhanlib.slimefun.machines.MenuBlock
 import net.guizhanss.infinityexpansion2.InfinityExpansion2
 import net.guizhanss.infinityexpansion2.core.debug.DebugCase
@@ -55,7 +55,7 @@ class StorageUnit(
     itemStack: SlimefunItemStack,
     recipeType: RecipeType,
     recipe: Array<out ItemStack?>,
-    val capacity: Int,
+    val capacity: Long,
 ) : MenuBlock(itemGroup, itemStack, recipeType, recipe), InformationalRecipeDisplayItem, DistinctiveItem {
 
     init {
@@ -179,35 +179,33 @@ class StorageUnit(
 
         menu.dropItems(loc, *inputSlots)
 
-        val cache = _caches.remove(menu.position)
-        if (cache != null && cache.amount > 0 && cache.itemStack != null) {
-            val itemToDrop = item.clone()
-            val meta = itemToDrop.itemMeta
+        val cache = _caches.remove(menu.position) ?: return
 
-            // attempt to add item into storage from output slot
-            val outputItem = menu.getItemInSlot(outputSlots[0])
-            Debug.log(DebugCase.STORAGE_UNIT, "Checking dropped storage's output slot")
-            if (!outputItem.isAir()) {
-                Debug.log(DebugCase.STORAGE_UNIT, "Output slot has item: $outputItem")
-                if (!cache.matches(outputItem)) {
-                    Debug.log(DebugCase.STORAGE_UNIT, "Output item not match, drop as is")
-                    loc.world.dropItem(dropLocation, outputItem)
-                } else {
-                    Debug.log(DebugCase.STORAGE_UNIT, "Output item match, try to add into storage")
-                    val leftover = cache.increaseAmount(outputItem.amount)
-                    if (leftover > 0) {
-                        val item = outputItem.edit { amount(leftover) }
-                        loc.world.dropItem(dropLocation, item)
-                    }
-                }
+        // Preserve anything waiting in the output slot before the storage unit is dropped.
+        val outputItem = menu.getItemInSlot(outputSlots[0])
+        if (!outputItem.isAir()) {
+            if (cache.isEmpty()) {
+                cache.itemStack = outputItem.edit { amount(1) }
             }
 
-            PersistentDataAPI.set(meta, STORAGE_KEY, PersistentStorageCacheType.TYPE, cache)
-            cache.addLore(meta)
-            itemToDrop.itemMeta = meta
-            loc.world.dropItem(loc.clone().add(0.5, 0.5, 0.5), itemToDrop)
-            e.isDropItems = false
+            if (cache.matches(outputItem)) {
+                val leftover = cache.increaseAmount(outputItem.amount)
+                if (leftover > 0) {
+                    loc.world.dropItem(dropLocation, outputItem.edit { amount(leftover) })
+                }
+            } else {
+                loc.world.dropItem(dropLocation, outputItem)
+            }
         }
+
+        // Always save the cache, even when empty, so settings such as Void Excess survive.
+        val itemToDrop = item.clone()
+        val meta = itemToDrop.itemMeta
+        PersistentDataAPI.set(meta, STORAGE_KEY, PersistentStorageCacheType.TYPE, cache)
+        cache.addLore(meta)
+        itemToDrop.itemMeta = meta
+        loc.world.dropItem(dropLocation, itemToDrop)
+        e.isDropItems = false
     }
 
     private fun toggleVoid(menu: BlockMenu) {
@@ -284,7 +282,7 @@ class StorageUnit(
                         cache.matches(it)
                 }.sumOf { it!!.maxStackSize - it.amount }
 
-                val possibleAmount = (emptySlots * maxStackSize + partialSlots)
+                val possibleAmount = (emptySlots * maxStackSize + partialSlots).toLong()
                     .coerceAtMost(cache.amount)
 
                 if (possibleAmount <= 0) return
@@ -294,7 +292,7 @@ class StorageUnit(
                     val invItem = pInv.getItem(slot) ?: continue
                     if (!invItem.isAir() && cache.matches(invItem) && invItem.amount < invItem.maxStackSize) {
                         val canAdd = invItem.maxStackSize - invItem.amount
-                        val toAdd = canAdd.coerceAtMost(cache.amount)
+                        val toAdd = canAdd.toLong().coerceAtMost(cache.amount).toInt()
                         invItem.amount += toAdd
                         cache.amount -= toAdd
                         if (cache.amount <= 0) break
@@ -303,7 +301,7 @@ class StorageUnit(
 
                 // Then fill empty slots
                 while (cache.amount > 0) {
-                    val amount = maxStackSize.coerceAtMost(cache.amount)
+                    val amount = maxStackSize.toLong().coerceAtMost(cache.amount).toInt()
                     val item = itemToGive.edit { amount(amount) }
                     val leftover = pInv.addItem(item)
                     if (leftover.isEmpty()) {
@@ -325,7 +323,7 @@ class StorageUnit(
      */
     private fun addCache(menu: BlockMenu): StorageCache {
         val loc = menu.location
-        val amount = loc.getInt(BS_AMOUNT)
+        val amount = loc.getLong(BS_AMOUNT)
         val voidExcess = loc.getBoolean(BS_VOID)
         val item: ItemStack? = menu.getItemInSlot(ITEM_SLOT)
 
@@ -339,7 +337,7 @@ class StorageUnit(
     /**
      * Create a new [StorageCache] instance with the given [item], [amount], [capacity], and [voidExcess].
      */
-    private fun createCache(item: ItemStack?, menu: BlockMenu, amount: Int, voidExcess: Boolean): StorageCache {
+    private fun createCache(item: ItemStack?, menu: BlockMenu, amount: Long, voidExcess: Boolean): StorageCache {
         return if (item.isAir() || isSimilar(item, NO_ITEM)) {
             menu.addItem(ITEM_SLOT, NO_ITEM)
             StorageCache(null, amount, capacity, voidExcess)
@@ -417,13 +415,13 @@ class StorageUnit(
             "storage_void_excess_off"
         ).toDisplayItem()
 
-        private fun amountItem(amount: Int, limit: Int) = InfinityExpansion2.localization.getGuiItem(
+        private fun amountItem(amount: Long, limit: Long) = InfinityExpansion2.localization.getGuiItem(
             Material.BARREL.asMaterialType(),
             "storage_amount",
             "&7$amount / $limit"
         ).toDisplayItem()
 
-        private fun capacityItem(capacity: Int) = InfinityExpansion2.localization.getGuiItem(
+        private fun capacityItem(capacity: Long) = InfinityExpansion2.localization.getGuiItem(
             Material.BARREL.asMaterialType(),
             "storage_capacity",
             "&7$capacity"
@@ -486,7 +484,7 @@ class StorageUnit(
         fun BlockMenu.outputItem(cache: StorageCache, amount: Int): ItemStack? {
             if (cache.isEmpty()) return null
 
-            val decreaseAmount = amount.coerceAtMost(cache.amount)
+            val decreaseAmount = amount.toLong().coerceAtMost(cache.amount).toInt()
             val item = cache.itemStack!!.edit { amount(decreaseAmount) }
             cache.amount -= decreaseAmount
             location.save(cache)
@@ -519,7 +517,7 @@ class StorageUnit(
          * Save the [StorageCache] to block storage.
          */
         private fun Location.save(cache: StorageCache) {
-            setInt(BS_AMOUNT, cache.amount)
+            setLong(BS_AMOUNT, cache.amount)
             setBoolean(BS_VOID, cache.voidExcess)
         }
 
