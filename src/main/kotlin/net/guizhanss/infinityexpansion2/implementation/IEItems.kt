@@ -2523,7 +2523,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'L' means Material.BIRCH_LOG
                         'S' means STORAGE_UNIT_1
                     },
-                    STORAGE_UNIT_2.item
+                    STORAGE_UNIT_2.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2534,7 +2534,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'C' means MACHINE_CIRCUIT
                         'S' means STORAGE_UNIT_2
                     },
-                    STORAGE_UNIT_3.item
+                    STORAGE_UNIT_3.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2545,7 +2545,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'M' means MACHINE_CIRCUIT
                         'S' means STORAGE_UNIT_3
                     },
-                    STORAGE_UNIT_4.item
+                    STORAGE_UNIT_4.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2556,7 +2556,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'M' means MACHINE_CIRCUIT
                         'S' means STORAGE_UNIT_4
                     },
-                    STORAGE_UNIT_5.item
+                    STORAGE_UNIT_5.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2567,7 +2567,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'M' means MACHINE_PLATE
                         'S' means STORAGE_UNIT_5
                     },
-                    STORAGE_UNIT_6.item
+                    STORAGE_UNIT_6.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2580,7 +2580,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'S' means STORAGE_UNIT_6
                         'O' means MACHINE_CORE
                     },
-                    STORAGE_UNIT_7.item
+                    STORAGE_UNIT_7.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2591,7 +2591,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'Q' means COMPRESSED_COBBLESTONE_5
                         'S' means STORAGE_UNIT_7
                     },
-                    STORAGE_UNIT_8.item
+                    STORAGE_UNIT_8.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2602,7 +2602,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'V' means VOID_INGOT
                         'S' means STORAGE_UNIT_8
                     },
-                    STORAGE_UNIT_9.item
+                    STORAGE_UNIT_9.toItem()
                 ),
                 MachineRecipe.of(
                     buildRecipe {
@@ -2613,7 +2613,7 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
                         'B' means VOID_BLOCK
                         'S' means STORAGE_UNIT_9
                     },
-                    STORAGE_UNIT_10.item
+                    STORAGE_UNIT_10.toItem()
                 )
             )
         )
