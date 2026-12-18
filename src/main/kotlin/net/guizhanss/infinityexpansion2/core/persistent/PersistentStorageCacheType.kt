@@ -18,8 +18,17 @@ class PersistentStorageCacheType : PersistentDataType<PersistentDataContainer, S
         context: PersistentDataAdapterContext
     ): StorageCache {
         val item = container.get(ITEM_KEY, DataType.ITEM_STACK)
-        val amount = container.getOrDefault(AMOUNT_KEY, PersistentDataType.INTEGER, 0)
-        val limit = container.getOrDefault(MAX_AMOUNT_KEY, PersistentDataType.INTEGER, 0)
+        // Read old Integer values so storage items created before the Long migration remain valid.
+        val amount = if (container.has(AMOUNT_KEY, PersistentDataType.LONG)) {
+            container.getOrDefault(AMOUNT_KEY, PersistentDataType.LONG, 0L)
+        } else {
+            container.getOrDefault(AMOUNT_KEY, PersistentDataType.INTEGER, 0).toLong()
+        }
+        val limit = if (container.has(MAX_AMOUNT_KEY, PersistentDataType.LONG)) {
+            container.getOrDefault(MAX_AMOUNT_KEY, PersistentDataType.LONG, 0L)
+        } else {
+            container.getOrDefault(MAX_AMOUNT_KEY, PersistentDataType.INTEGER, 0).toLong()
+        }
         val voidExcess = container.getOrDefault(VOID_EXCESS_KEY, PersistentDataType.BOOLEAN, false)
 
         return StorageCache(item, amount, limit, voidExcess)
@@ -32,8 +41,8 @@ class PersistentStorageCacheType : PersistentDataType<PersistentDataContainer, S
         val container = context.newPersistentDataContainer()
 
         cache.itemStack?.let { container.set(ITEM_KEY, DataType.ITEM_STACK, it) }
-        container.set(AMOUNT_KEY, PersistentDataType.INTEGER, cache.amount)
-        container.set(MAX_AMOUNT_KEY, PersistentDataType.INTEGER, cache.limit)
+        container.set(AMOUNT_KEY, PersistentDataType.LONG, cache.amount)
+        container.set(MAX_AMOUNT_KEY, PersistentDataType.LONG, cache.limit)
         container.set(VOID_EXCESS_KEY, PersistentDataType.BOOLEAN, cache.voidExcess)
 
         return container
