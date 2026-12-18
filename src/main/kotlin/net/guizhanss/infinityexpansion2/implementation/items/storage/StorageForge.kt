@@ -42,14 +42,34 @@ class StorageForge(
         val oldStorage = oldStorageItem?.let { SlimefunItem.getByItem(it) as? StorageUnit }
         val newStorage = SlimefunItem.getByItem(recipe.output) as? StorageUnit
 
-        if (oldStorageItem == null || oldStorage == null || newStorage == null) {
+        if (newStorage == null) {
             menu.setStatus { GuiItems.INVALID_INPUT }
             InfinityExpansion2.integrationService.sendMessage(p, "crafting.invalid-input")
             return
         }
 
+        // Tier 1 is crafted from raw materials, so it has no existing storage cache to transfer.
+        // Upgrade recipes have a Storage Unit in the center slot and must preserve its cache.
+        if (oldStorage == null) {
+            val output = recipe.output.clone()
+            if (!menu.fits(output, *outputSlots)) {
+                menu.setStatus { GuiItems.NO_ROOM }
+                return
+            }
+
+            recipe.consume(input)
+            menu.pushItem(output, *outputSlots)
+            menu.setStatus { GuiItems.SUCCESS }
+            InfinityExpansion2.integrationService.sendMessage(
+                p,
+                "crafting.success",
+                InfinityExpansion2.integrationService.getTranslatedItemName(p, output)
+            )
+            return
+        }
+
         val oldCache = PersistentDataAPI.get(
-            oldStorageItem.itemMeta,
+            oldStorageItem!!.itemMeta,
             StorageUnit.STORAGE_KEY,
             PersistentStorageCacheType.TYPE
         ) ?: StorageCache(null, 0L, oldStorage.capacity, false)
