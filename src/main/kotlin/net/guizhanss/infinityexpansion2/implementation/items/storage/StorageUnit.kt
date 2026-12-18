@@ -22,9 +22,9 @@ import net.guizhanss.guizhanlib.kt.slimefun.extensions.position
 import net.guizhanss.guizhanlib.kt.slimefun.items.builder.asMaterialType
 import net.guizhanss.guizhanlib.kt.slimefun.utils.getBlockMenu
 import net.guizhanss.guizhanlib.kt.slimefun.utils.getBoolean
-import net.guizhanss.guizhanlib.kt.slimefun.utils.getLong
+import net.guizhanss.guizhanlib.kt.slimefun.utils.getString
 import net.guizhanss.guizhanlib.kt.slimefun.utils.setBoolean
-import net.guizhanss.guizhanlib.kt.slimefun.utils.setLong
+import net.guizhanss.guizhanlib.kt.slimefun.utils.setString
 import net.guizhanss.guizhanlib.slimefun.machines.MenuBlock
 import net.guizhanss.infinityexpansion2.InfinityExpansion2
 import net.guizhanss.infinityexpansion2.core.debug.DebugCase
@@ -323,7 +323,7 @@ class StorageUnit(
      */
     private fun addCache(menu: BlockMenu): StorageCache {
         val loc = menu.location
-        val amount = loc.getLong(BS_AMOUNT)
+        val amount = loc.getString(BS_AMOUNT)?.toLongOrNull() ?: 0L
         val voidExcess = loc.getBoolean(BS_VOID)
         val item: ItemStack? = menu.getItemInSlot(ITEM_SLOT)
 
@@ -517,7 +517,7 @@ class StorageUnit(
          * Save the [StorageCache] to block storage.
          */
         private fun Location.save(cache: StorageCache) {
-            setLong(BS_AMOUNT, cache.amount)
+            setString(BS_AMOUNT, cache.amount.toString())
             setBoolean(BS_VOID, cache.voidExcess)
         }
 
