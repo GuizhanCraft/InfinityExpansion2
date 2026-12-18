@@ -2380,10 +2380,11 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
         itemGroup = IEItemGroups.STORAGE
         recipeType = IERecipeTypes.STORAGE_FORGE
         recipe = buildRecipe {
-            +"BBB"
+            +"BLB"
             +"BSB"
-            +"BBB"
+            +"BLB"
             'B' means SlimefunItems.BRONZE_INGOT
+            'L' means Material.BIRCH_LOG
             'S' means STORAGE_UNIT_1
         }
     }
@@ -2515,10 +2516,11 @@ object IEItems : ItemRegistry(InfinityExpansion2.instance, InfinityExpansion2.lo
             listOf(
                 MachineRecipe.of(
                     buildRecipe {
-                        +"BBB"
+                        +"BLB"
                         +"BSB"
-                        +"BBB"
+                        +"BLB"
                         'B' means SlimefunItems.BRONZE_INGOT
+                        'L' means Material.BIRCH_LOG
                         'S' means STORAGE_UNIT_1
                     },
                     STORAGE_UNIT_2.item
