@@ -258,7 +258,7 @@ class StorageUnit(
                 if (cache.isEmpty()) return
 
                 val itemToGive = cache.itemStack!!.clone()
-                val amount = itemToGive.maxStackSize.coerceAtMost(cache.amount)
+                val amount = itemToGive.maxStackSize.toLong().coerceAtMost(cache.amount).toInt()
                 val item = itemToGive.edit { amount(amount) }
                 val leftover = pInv.addItem(item)
 
